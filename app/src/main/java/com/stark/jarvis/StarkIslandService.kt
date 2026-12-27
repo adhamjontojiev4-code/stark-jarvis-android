@@ -110,11 +110,13 @@ class StarkIslandService : Service() {
                 MotionEvent.ACTION_UP -> {
                     val moved = Math.abs(event.rawX - touchX) > 15 || Math.abs(event.rawY - touchY) > 15
                     if (!moved) {
-                        val openIntent = Intent(this, MainActivity::class.java).apply {
+                        val openIntent = packageManager.getLaunchIntentForPackage(packageName)?.apply {
                             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
                             putExtra("AUTO_LISTEN", true)
                         }
-                        startActivity(openIntent)
+                        if (openIntent != null) {
+                            startActivity(openIntent)
+                        }
                     }
                     true
                 }
